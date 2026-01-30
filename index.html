@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mount Saymore Resort | Premium Mountain Experience</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:wght@300;400;600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --glacier-white: #F8FAFC;
+            --snow-drift: #E8EEF3;
+            --mountain-mist: #B8C9D9;
+            --alpine-slate: #4A5D6F;
+            --peak-navy: #1E293B;
+            --ice-blue: #60A5FA;
+            --summit-gold: #D4AF37;
+            --alert-red: #DC2626;
+            --success-green: #10B981;
+            
+            --font-display: 'Bebas Neue', sans-serif;
+            --font-serif: 'Cormorant Garamond', serif;
+            --font-sans: 'Manrope', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: linear-gradient(180deg, #0F172A 0%, #1E293B 100%);
+            color: var(--glacier-white);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            letter-spacing: 0.05em;
+            background: linear-gradient(135deg, var(--glacier-white) 0%, var(--ice-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--snow-drift);
+            text-decoration: none;
+            letter-spacing: 0.02em;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--summit-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--glacier-white);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .btn-reservations {
+            padding: 0.75rem 2rem;
+            background: linear-gradient(135deg, var(--summit-gold) 0%, #B8941E 100%);
+            color: var(--peak-navy);
+            border: none;
+            border-radius: 6px;
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-reservations:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 90px;
+            height: calc(100vh - 90px);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: 
+                linear-gradient(180deg, rgba(15, 23, 42, 0.4) 0%, rgba(30, 41, 59, 0.8) 100%),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:%23334155"/><stop offset="100%" style="stop-color:%231E293B"/></linearGradient></defs><rect fill="url(%23sky)" width="1200" height="800"/><path fill="%234A5D6F" d="M0 600 L200 400 L400 500 L600 300 L800 450 L1000 350 L1200 500 L1200 800 L0 800 Z"/><path fill="%23334155" d="M0 650 L300 450 L600 550 L900 400 L1200 550 L1200 800 L0 800 Z"/><path fill="%23F8FAFC" opacity="0.9" d="M580 290 L620 290 L600 250 Z M380 490 L420 490 L400 450 Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 40%, rgba(96, 165, 250, 0.15) 0%, transparent 50%);
+            animation: shimmer 8s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: 7rem;
+            letter-spacing: 0.08em;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: var(--snow-drift);
+            letter-spacing: 0.05em;
+            font-style: italic;
+        }
+
+        /* Lightbox Overlay */
+        .lightbox-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .lightbox-overlay.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .lightbox-panel {
+            background: linear-gradient(180deg, #1E293B 0%, #0F172A 100%);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 900px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            animation: scaleIn 0.4s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .lightbox-header {
+            padding: 2rem 2.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .lightbox-title {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--snow-drift);
+            font-size: 2rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--glacier-white);
+        }
+
+        .lightbox-content {
+            padding: 2.5rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.25rem 1.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 2rem;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--ice-blue) 0%, var(--summit-gold) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--peak-navy);
+        }
+
+        .user-details h3 {
+            font-family: var(--font-sans);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .user-details p {
+            font-size: 0.9rem;
+            color: var(--mountain-mist);
+        }
+
+        .active-booking-banner {
+            display: none;
+            padding: 1rem 1.5rem;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(16, 185, 129, 0.05) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .active-booking-banner.show {
+            display: flex;
+        }
+
+        .booking-icon {
+            font-size: 1.5rem;
+        }
+
+        .booking-banner-text h4 {
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--success-green);
+            margin-bottom: 0.25rem;
+        }
+
+        .booking-banner-text p {
+            font-size: 0.9rem;
+            color: var(--snow-drift);
+        }
+
+        .section-title {
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--mountain-mist);
+            margin-bottom: 1.25rem;
+        }
+
+        .passes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .pass-card {
+            padding: 1.25rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .pass-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .pass-card.selected {
+            background: rgba(96, 165, 250, 0.15);
+            border-color: var(--ice-blue);
+        }
+
+        .pass-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--mountain-mist);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .pass-card.selected .pass-checkbox {
+            background: var(--ice-blue);
+            border-color: var(--ice-blue);
+        }
+
+        .pass-checkbox::after {
+            content: '✓';
+            color: var(--peak-navy);
+            font-weight: 700;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.2s ease;
+        }
+
+        .pass-card.selected .pass-checkbox::after {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .pass-info {
+            flex: 1;
+        }
+
+        .pass-name {
+            font-family: var(--font-sans);
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .pass-type {
+            font-size: 0.85rem;
+            color: var(--mountain-mist);
+        }
+
+        /* Calendar */
+        .calendar-container {
+            margin-bottom: 2.5rem;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.75rem;
+        }
+
+        .calendar-day-header {
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--mountain-mist);
+            text-align: center;
+            padding: 0.75rem 0;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .calendar-day:hover:not(.booked):not(.empty) {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .calendar-day.selected {
+            background: rgba(96, 165, 250, 0.2);
+            border-color: var(--ice-blue);
+        }
+
+        .calendar-day.booked {
+            background: rgba(220, 38, 38, 0.1);
+            border-color: rgba(220, 38, 38, 0.3);
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .calendar-day.empty {
+            opacity: 0.3;
+            cursor: default;
+        }
+
+        .day-number {
+            font-family: var(--font-sans);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .day-status {
+            font-size: 0.7rem;
+            color: var(--mountain-mist);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .calendar-day.booked .day-status {
+            color: var(--alert-red);
+            font-weight: 600;
+        }
+
+        .calendar-day.selected .day-status {
+            color: var(--ice-blue);
+        }
+
+        /* Time Slots */
+        .timeslots-container {
+            display: none;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .timeslots-container.active {
+            display: block;
+            animation: fadeInUp 0.4s ease-out;
+        }
+
+        .timeslots-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .timeslot-btn {
+            padding: 1rem 1.75rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: var(--glacier-white);
+            font-family: var(--font-sans);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .timeslot-btn:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .timeslot-btn.selected {
+            background: rgba(96, 165, 250, 0.2);
+            border-color: var(--ice-blue);
+        }
+
+        .timeslot-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 10px;
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--glacier-white);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--summit-gold) 0%, #B8941E 100%);
+            color: var(--peak-navy);
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Confirmation Screen */
+        .confirmation-screen {
+            display: none;
+        }
+
+        .confirmation-screen.active {
+            display: block;
+            animation: fadeInUp 0.4s ease-out;
+        }
+
+        .confirmation-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .confirmation-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .confirmation-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .confirmation-label {
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--mountain-mist);
+            margin-bottom: 0.75rem;
+        }
+
+        .confirmation-value {
+            font-family: var(--font-sans);
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--glacier-white);
+        }
+
+        .passes-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .pass-item {
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            color: var(--snow-drift);
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .success-message.active {
+            display: block;
+            animation: fadeInUp 0.4s ease-out;
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .success-title {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            letter-spacing: 0.05em;
+            color: var(--success-green);
+            margin-bottom: 1rem;
+        }
+
+        .success-text {
+            font-family: var(--font-sans);
+            font-size: 1.1rem;
+            color: var(--snow-drift);
+            margin-bottom: 2rem;
+        }
+
+        .no-booking-message {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .no-booking-message.active {
+            display: block;
+            animation: fadeInUp 0.4s ease-out;
+        }
+
+        .no-booking-title {
+            font-family: var(--font-sans);
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .no-booking-text {
+            color: var(--mountain-mist);
+        }
+
+        /* Scrollbar */
+        .lightbox-panel::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .lightbox-panel::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .lightbox-panel::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+        }
+
+        .lightbox-panel::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 4rem;
+            }
+
+            .passes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .calendar-grid {
+                gap: 0.5rem;
+            }
+
+            .day-number {
+                font-size: 0.9rem;
+            }
+
+            .day-status {
+                font-size: 0.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">MOUNT SAYMORE</div>
+            <div class="nav-links">
+                <a href="#" class="nav-link">Conditions</a>
+                <a href="#" class="nav-link">Passes</a>
+                <a href="#" class="nav-link">Lessons</a>
+                <a href="#" class="nav-link">Mountain Info</a>
+                <button class="btn-reservations" onclick="openReservations()">RESERVATIONS</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">ELEVATION AWAITS</h1>
+            <p class="hero-subtitle">Where peaks meet perfection</p>
+        </div>
+    </section>
+
+    <!-- Lightbox Overlay -->
+    <div class="lightbox-overlay" id="lightbox">
+        <div class="lightbox-panel">
+            <div class="lightbox-header">
+                <h2 class="lightbox-title">RESERVATIONS</h2>
+                <button class="close-btn" onclick="closeReservations()">&times;</button>
+            </div>
+            <div class="lightbox-content">
+                <!-- User Info -->
+                <div class="user-info">
+                    <div class="user-avatar">JS</div>
+                    <div class="user-details">
+                        <h3>Jordan Smith</h3>
+                        <p>Family Account</p>
+                    </div>
+                </div>
+
+                <!-- Active Booking Banner -->
+                <div class="active-booking-banner" id="activeBanner">
+                    <div class="booking-icon">✓</div>
+                    <div class="booking-banner-text">
+                        <h4>Active Reservation</h4>
+                        <p id="activeBannerText"></p>
+                    </div>
+                </div>
+
+                <!-- Booking Flow Screen -->
+                <div id="bookingScreen">
+                    <!-- Season Passes Selection -->
+                    <div class="section-title">Select Season Passes</div>
+                    <div class="passes-grid">
+                        <div class="pass-card" onclick="togglePass(1)" id="pass1">
+                            <div class="pass-checkbox"></div>
+                            <div class="pass-info">
+                                <div class="pass-name">Jordan Smith</div>
+                                <div class="pass-type">Adult Season Pass</div>
+                            </div>
+                        </div>
+                        <div class="pass-card" onclick="togglePass(2)" id="pass2">
+                            <div class="pass-checkbox"></div>
+                            <div class="pass-info">
+                                <div class="pass-name">Taylor Smith</div>
+                                <div class="pass-type">Adult Season Pass</div>
+                            </div>
+                        </div>
+                        <div class="pass-card" onclick="togglePass(3)" id="pass3">
+                            <div class="pass-checkbox"></div>
+                            <div class="pass-info">
+                                <div class="pass-name">Riley Smith</div>
+                                <div class="pass-type">Youth Season Pass</div>
+                            </div>
+                        </div>
+                        <div class="pass-card" onclick="togglePass(4)" id="pass4">
+                            <div class="pass-checkbox"></div>
+                            <div class="pass-info">
+                                <div class="pass-name">John Smith</div>
+                                <div class="pass-type">Youth Season Pass</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calendar -->
+                    <div class="calendar-container">
+                        <div class="section-title">Select Date</div>
+                        <div class="calendar-grid" id="calendar"></div>
+                    </div>
+
+                    <!-- Timeslots -->
+                    <div class="timeslots-container" id="timeslotsContainer">
+                        <div class="section-title">Select Time</div>
+                        <div class="timeslots-grid" id="timeslotsGrid"></div>
+                    </div>
+
+                    <!-- No Booking Required Message -->
+                    <div class="no-booking-message" id="noBookingMessage">
+                        <div class="no-booking-title">Booking Not Required</div>
+                        <div class="no-booking-text">Reservations are not needed for weekdays. Simply arrive and enjoy!</div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" id="continueBtn" onclick="showConfirmation()" disabled>Continue</button>
+                    </div>
+                </div>
+
+                <!-- Confirmation Screen -->
+                <div class="confirmation-screen" id="confirmationScreen">
+                    <div class="confirmation-card">
+                        <div class="confirmation-section">
+                            <div class="confirmation-label">Selected Passes</div>
+                            <div class="passes-list" id="confirmPasses"></div>
+                        </div>
+                        <div class="confirmation-section">
+                            <div class="confirmation-label">Date & Time</div>
+                            <div class="confirmation-value" id="confirmDateTime"></div>
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-secondary" onclick="backToBooking()">Modify</button>
+                        <button class="btn btn-primary" onclick="confirmBooking()">Confirm Reservation</button>
+                    </div>
+                </div>
+
+                <!-- Success Screen -->
+                <div class="success-message" id="successScreen">
+                    <div class="success-icon">🎿</div>
+                    <div class="success-title">CONFIRMED!</div>
+                    <div class="success-text">Your reservation has been confirmed. See you on the slopes!</div>
+                    <button class="btn btn-primary" onclick="closeReservations()">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State management
+        let selectedPasses = new Set();
+        let selectedDate = null;
+        let selectedTime = null;
+        let hasActiveBooking = false;
+
+        // Pass data
+        const passes = {
+            1: { name: 'Jordan Smith', type: 'Adult Season Pass', firstName: 'Jordan' },
+            2: { name: 'Taylor Smith', type: 'Adult Season Pass', firstName: 'Taylor' },
+            3: { name: 'Riley Smith', type: 'Youth Season Pass', firstName: 'Riley' },
+            4: { name: 'John Smith', type: 'Youth Season Pass', firstName: 'John' }
+        };
+
+        // Generate calendar
+        function generateCalendar() {
+            const calendar = document.getElementById('calendar');
+            const today = new Date();
+            const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+            // Add day headers
+            dayNames.forEach(day => {
+                const header = document.createElement('div');
+                header.className = 'calendar-day-header';
+                header.textContent = day;
+                calendar.appendChild(header);
+            });
+
+            // Get the first day to display (today)
+            const startDate = new Date(today);
+            const startDay = startDate.getDay(); // 0-6 (Sun-Sat)
+
+            // Add empty cells for days before start
+            for (let i = 0; i < startDay; i++) {
+                const emptyDay = document.createElement('div');
+                emptyDay.className = 'calendar-day empty';
+                calendar.appendChild(emptyDay);
+            }
+
+            // Add 14 days
+            for (let i = 0; i < 14; i++) {
+                const date = new Date(today);
+                date.setDate(today.getDate() + i);
+                
+                const dayDiv = document.createElement('div');
+                dayDiv.className = 'calendar-day';
+                dayDiv.dataset.date = date.toISOString().split('T')[0];
+                dayDiv.dataset.day = date.getDay();
+
+                const dayNumber = document.createElement('div');
+                dayNumber.className = 'day-number';
+                dayNumber.textContent = date.getDate();
+
+                const dayStatus = document.createElement('div');
+                dayStatus.className = 'day-status';
+
+                // First Saturday (day 6 from today if today is Sunday, or find next Saturday)
+                const daysUntilSaturday = (6 - today.getDay() + 7) % 7;
+                const firstSaturday = new Date(today);
+                firstSaturday.setDate(today.getDate() + daysUntilSaturday);
+
+                // Second Sunday
+                const secondSunday = new Date(firstSaturday);
+                secondSunday.setDate(firstSaturday.getDate() + 1);
+
+                // Check if this is the first Saturday
+                if (date.toDateString() === firstSaturday.toDateString()) {
+                    dayDiv.classList.add('booked');
+                    dayStatus.textContent = 'Full';
+                } else if (date.getDay() === 0 || date.getDay() === 6) {
+                    // Weekend
+                    dayStatus.textContent = 'Available';
+                } else {
+                    // Weekday
+                    dayStatus.textContent = 'Open';
+                }
+
+                dayDiv.appendChild(dayNumber);
+                dayDiv.appendChild(dayStatus);
+                dayDiv.onclick = () => selectDate(date, dayDiv);
+                calendar.appendChild(dayDiv);
+            }
+        }
+
+        // Toggle pass selection
+        function togglePass(passId) {
+            const passCard = document.getElementById(`pass${passId}`);
+            
+            if (selectedPasses.has(passId)) {
+                selectedPasses.delete(passId);
+                passCard.classList.remove('selected');
+            } else {
+                selectedPasses.add(passId);
+                passCard.classList.add('selected');
+            }
+
+            updateContinueButton();
+        }
+
+        // Select date
+        function selectDate(date, element) {
+            if (element.classList.contains('booked') || element.classList.contains('empty')) {
+                return;
+            }
+
+            // Clear previous selection
+            document.querySelectorAll('.calendar-day').forEach(day => {
+                day.classList.remove('selected');
+            });
+
+            element.classList.add('selected');
+            selectedDate = {
+                date: date,
+                day: date.getDay(),
+                formatted: date.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })
+            };
+
+            selectedTime = null;
+
+            // Check if weekday
+            if (date.getDay() >= 1 && date.getDay() <= 5) {
+                // Weekday - show no booking required
+                document.getElementById('timeslotsContainer').classList.remove('active');
+                document.getElementById('noBookingMessage').classList.add('active');
+                updateContinueButton();
+            } else {
+                // Weekend - show timeslots
+                document.getElementById('noBookingMessage').classList.remove('active');
+                showTimeslots(date);
+            }
+        }
+
+        // Show timeslots
+        function showTimeslots(date) {
+            const container = document.getElementById('timeslotsContainer');
+            const grid = document.getElementById('timeslotsGrid');
+            grid.innerHTML = '';
+
+            const times = ['9:30 AM', '10:30 AM', '11:30 AM', '12:30 PM', '1:30 PM', '2:30 PM', '3:30 PM'];
+            
+            // Check if this is the first Sunday with availability
+            const today = new Date();
+            const daysUntilSaturday = (6 - today.getDay() + 7) % 7;
+            const firstSaturday = new Date(today);
+            firstSaturday.setDate(today.getDate() + daysUntilSaturday);
+            const firstSunday = new Date(firstSaturday);
+            firstSunday.setDate(firstSaturday.getDate() + 1);
+
+            const isFirstSunday = date.toDateString() === firstSunday.toDateString();
+
+            times.forEach(time => {
+                const btn = document.createElement('button');
+                btn.className = 'timeslot-btn';
+                btn.textContent = time;
+                
+                // Disable 11:30 and 12:30 on first Sunday
+                if (isFirstSunday && (time === '11:30 AM' || time === '12:30 PM')) {
+                    btn.disabled = true;
+                }
+
+                btn.onclick = () => selectTime(time, btn);
+                grid.appendChild(btn);
+            });
+
+            container.classList.add('active');
+        }
+
+        // Select time
+        function selectTime(time, element) {
+            if (element.disabled) return;
+
+            document.querySelectorAll('.timeslot-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+
+            element.classList.add('selected');
+            selectedTime = time;
+            updateContinueButton();
+        }
+
+        // Update continue button
+        function updateContinueButton() {
+            const btn = document.getElementById('continueBtn');
+            const hasDate = selectedDate !== null;
+            const hasTime = selectedTime !== null || (selectedDate && selectedDate.day >= 1 && selectedDate.day <= 5);
+            const hasPasses = selectedPasses.size > 0;
+
+            btn.disabled = !(hasDate && hasTime && hasPasses);
+        }
+
+        // Show confirmation
+        function showConfirmation() {
+            const passesList = document.getElementById('confirmPasses');
+            passesList.innerHTML = '';
+
+            selectedPasses.forEach(passId => {
+                const pass = passes[passId];
+                const item = document.createElement('div');
+                item.className = 'pass-item';
+                item.textContent = `${pass.name} - ${pass.type}`;
+                passesList.appendChild(item);
+            });
+
+            const dateTime = document.getElementById('confirmDateTime');
+            if (selectedDate.day >= 1 && selectedDate.day <= 5) {
+                dateTime.textContent = `${selectedDate.formatted} (No booking required)`;
+            } else {
+                dateTime.textContent = `${selectedDate.formatted} at ${selectedTime}`;
+            }
+
+            document.getElementById('bookingScreen').style.display = 'none';
+            document.getElementById('confirmationScreen').classList.add('active');
+        }
+
+        // Back to booking
+        function backToBooking() {
+            document.getElementById('confirmationScreen').classList.remove('active');
+            document.getElementById('bookingScreen').style.display = 'block';
+        }
+
+        // Confirm booking
+        function confirmBooking() {
+            hasActiveBooking = true;
+            
+            // Get first names of selected passes
+            const firstNames = Array.from(selectedPasses).map(id => passes[id].firstName);
+            const namesText = firstNames.join(', ');
+            
+            // Update banner
+            const bannerText = document.getElementById('activeBannerText');
+            if (selectedDate.day >= 1 && selectedDate.day <= 5) {
+                bannerText.textContent = `${selectedDate.formatted} - ${namesText}`;
+            } else {
+                bannerText.textContent = `${selectedDate.formatted} at ${selectedTime} - ${namesText}`;
+            }
+            document.getElementById('activeBanner').classList.add('show');
+
+            document.getElementById('confirmationScreen').classList.remove('active');
+            document.getElementById('successScreen').classList.add('active');
+        }
+
+        // Open reservations
+        function openReservations() {
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close reservations
+        function closeReservations() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = 'auto';
+
+            // Reset if not confirmed
+            if (!hasActiveBooking) {
+                setTimeout(() => {
+                    document.getElementById('successScreen').classList.remove('active');
+                    document.getElementById('confirmationScreen').classList.remove('active');
+                    document.getElementById('bookingScreen').style.display = 'block';
+                }, 300);
+            } else {
+                // Reset screens but keep banner
+                setTimeout(() => {
+                    document.getElementById('successScreen').classList.remove('active');
+                    document.getElementById('confirmationScreen').classList.remove('active');
+                    document.getElementById('bookingScreen').style.display = 'block';
+                    
+                    // Reset selections
+                    selectedPasses.clear();
+                    selectedDate = null;
+                    selectedTime = null;
+                    
+                    document.querySelectorAll('.pass-card').forEach(card => {
+                        card.classList.remove('selected');
+                    });
+                    document.querySelectorAll('.calendar-day').forEach(day => {
+                        day.classList.remove('selected');
+                    });
+                    document.getElementById('timeslotsContainer').classList.remove('active');
+                    document.getElementById('noBookingMessage').classList.remove('active');
+                    updateContinueButton();
+                }, 300);
+            }
+        }
+
+        // Initialize
+        generateCalendar();
+    </script>
+</body>
+</html>
